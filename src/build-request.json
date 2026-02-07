@@ -1,0 +1,317 @@
+{
+  "kind": "build_request",
+  "title": "Build Pinsta: Instagram-like social app with profiles, posts, reels, explore, notifications, DMs, and pinning",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement authentication using Internet Identity, including sign in, sign out, and displaying the signed-in user state throughout the app.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "The app allows users to sign up..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can sign in via Internet Identity and see an authenticated state in the UI",
+        "Users can sign out and return to an unauthenticated state",
+        "Backend associates all user-generated actions (posting, liking, commenting, following, messaging) with the authenticated principal"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create backend data models and canister methods to support: user profiles (including customization and privacy), posts (photo/video, caption), likes, comments, follows, pinned posts, notifications, direct messages, and trending/explore indexing.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "create profiles, upload photos and short videos, add captions, like and comment on posts, follow other users, and explore trending content",
+          "Include profile customization, privacy settings, search functionality",
+          "direct messaging",
+          "Users can “pin” their favorite posts to their profile."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes stable, query/update methods needed by the UI for all requested features",
+        "Objects created by a user are attributable to that user’s principal",
+        "Privacy setting is enforced server-side for profile visibility and content visibility rules defined in the app (e.g., private account limits content to followers)",
+        "Trending/explore endpoint returns a deterministic list based on stored engagement signals (e.g., likes/comments recency)"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build core app navigation with a mobile-first layout and primary sections: Home Feed, Reels/Videos, Explore, Notifications, Messages, plus Profile screens accessible from navigation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "The app should feature a clean, minimal UI with a home feed, reels/videos section, explore page, notifications, and direct messaging."
+        ]
+      },
+      "acceptanceCriteria": [
+        "App has distinct screens/routes for Home, Reels/Videos, Explore, Notifications, and Messages",
+        "A Profile screen is reachable and displays the current user profile when authenticated",
+        "Navigation is usable on narrow/mobile widths and supports fast switching between sections"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement profile creation and editing: display name, username/handle, bio, avatar, links (optional), and profile customization options; include privacy settings (e.g., public/private account) with UI to change them.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "create profiles",
+          "Include profile customization, privacy settings"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can create/update their profile fields from the UI and changes persist",
+        "Profile screen renders avatar, display name, handle, bio, and pinned posts section",
+        "Privacy setting changes persist and affect what other users can view according to the chosen privacy mode"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement content creation and publishing: allow users to upload a photo or short video, add a caption, and publish a post; store media in a canister-friendly way and render it in feeds and post detail views.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "upload photos and short videos, add captions"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can create a new post with caption and either image or short video",
+        "Published posts appear in the author’s profile grid and in the Home feed for eligible viewers",
+        "Post detail view shows media, caption, author info, like count, and comments list"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement Home Feed with smooth scrolling performance, including incremental loading/pagination and efficient rendering for media-heavy lists.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "home feed",
+          "smooth scrolling performance",
+          "The overall experience should feel fast, visual-first"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Home feed loads initial items quickly and supports loading more without full refresh",
+        "UI remains responsive while scrolling through a media-heavy feed (virtualization or equivalent technique is used)",
+        "Feed items show author, media, caption preview, like/comment actions, and timestamp"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement engagement features on posts: like/unlike and comment creation and viewing; ensure counts update correctly and are persisted.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "like and comment on posts"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can like/unlike a post and the UI reflects current state",
+        "Users can add a comment and see it appear in the post’s comments list",
+        "Like and comment counts persist and are consistent across reloads"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement social graph features: follow/unfollow users, view followers/following lists, and gate private content access based on follow relationship when privacy is enabled.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "follow other users"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can follow/unfollow other users from profile screens",
+        "Followers/following lists are viewable and paginated if needed",
+        "When an account is private, non-followers cannot view gated content per app rules"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Implement Explore page with trending content discovery and search for users and posts; include basic ranking/filtering and results UI.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "explore trending content",
+          "Include ... search functionality"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Explore page shows a trending grid/list of posts",
+        "Search supports querying users and posts and displays results sections",
+        "Selecting a search result navigates to the appropriate profile or post detail"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Implement Reels/Videos section for browsing short-form video posts in a vertical, swipe/scroll-first viewer with basic playback controls (mute/unmute, play/pause).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "reels/videos section",
+          "short videos"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Reels/Videos screen renders a vertical viewer of video posts",
+        "Playback controls are available and work in the browser",
+        "User can like/comment from the Reels/Videos context and changes persist"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Implement Notifications: create and store activity notifications for likes, comments, follows, and mentions/replies (if supported); render a notifications list with unread/read state.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "notifications"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Notifications are generated for at least: like, comment, and follow actions",
+        "Notifications screen lists items in reverse chronological order",
+        "Unread/read state is displayed and can be updated (e.g., mark as read when viewed)"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Implement Direct Messaging with one-to-one conversations: inbox list, conversation thread, sending messages, and basic message delivery persistence (non-real-time polling/refresh is acceptable).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "direct messaging"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Messages screen shows an inbox of conversations",
+        "Users can open a conversation thread and send messages",
+        "Messages persist and appear upon reload; UI supports manual refresh or periodic polling (no WebSockets required)"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Implement pinning: allow a user to pin/unpin favorite posts to their profile and display pinned posts prominently on the profile.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Users can “pin” their favorite posts to their profile."
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can pin/unpin a post from post detail and/or post menu",
+        "Profile shows a dedicated pinned section with pinned posts in a stable order",
+        "Pinned state persists and is reflected across devices/sessions"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Apply a coherent, clean minimal visual theme for Pinsta (colors, typography, spacing, components) that feels fast and visual-first; keep styling consistent across all screens.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "clean, minimal UI",
+          "fast, visual-first"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A consistent theme is applied across navigation, lists, buttons, inputs, and dialogs",
+        "Theme avoids blue/purple as the primary brand colors and uses a modern neutral palette with a distinct accent color",
+        "All main screens (Home, Reels/Videos, Explore, Notifications, Messages, Profile) share consistent layout rhythm and component styling"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Add generated static brand assets (logo/app icon) to the frontend and use them in the app shell (e.g., header, login screen, and favicon/app icon usage where applicable).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "called Pinsta"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images are added under frontend/public/assets/generated and referenced by the UI",
+        "App displays the Pinsta logo in the authenticated app shell and/or unauthenticated entry screen",
+        "App icon asset is present and used where the template allows (e.g., favicon or app icon configuration)"
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo (no additional backend services).",
+    "Do not modify files under frontend/src/components/ui; compose them as-is.",
+    "Do not modify frontend immutable hook/entry files listed in SYSTEM_CONTEXT; integrate via new components/modules instead.",
+    "Direct messaging must not rely on WebSockets or real-time sockets; use persisted storage with polling/manual refresh.",
+    "Use English for all user-facing text."
+  ],
+  "nonGoals": [
+    "Implementing true real-time chat presence/typing indicators/read receipts.",
+    "Third-party OAuth providers (only Internet Identity).",
+    "External database or third-party media storage/CDN integration.",
+    "Advanced content moderation, reporting flows, or recommendation ML beyond basic trending heuristics."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal wordmark logo reading \"Pinsta\" with a clean sans-serif style, black/white variant set (pinsta-wordmark.dim_1200x300.png)",
+      "Rounded-square app icon with a minimalist pin + camera motif, warm neutral palette accent (pinsta-app-icon.dim_1024x1024.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

@@ -1,0 +1,420 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-07T18:01:02.844Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 15,
+    "implemented": 14,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Implement authentication using Internet Identity, including sign in, sign out, and displaying the signed-in user state throughout the app.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/auth/LoginCard.tsx",
+          "frontend/src/components/auth/AuthGate.tsx",
+          "frontend/src/components/profile/ProfileSetupDialog.tsx",
+          "frontend/src/hooks/useCurrentUser.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/auth/LoginCard.tsx",
+          "frontend/src/components/profile/ProfileSetupDialog.tsx"
+        ]
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Implement Reels/Videos section for browsing short-form video posts in a vertical, swipe/scroll-first viewer with basic playback controls (mute/unmute, play/pause).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/reels/ReelsViewer.tsx",
+          "frontend/src/hooks/useReels.ts",
+          "frontend/src/screens/ReelsScreen.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/reels/ReelsViewer.tsx",
+          "frontend/src/screens/ReelsScreen.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Implement Notifications: create and store activity notifications for likes, comments, follows, and mentions/replies (if supported); render a notifications list with unread/read state.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/notifications/NotificationsList.tsx",
+          "frontend/src/hooks/useNotifications.ts",
+          "frontend/src/screens/NotificationsScreen.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/notifications/NotificationsList.tsx",
+          "frontend/src/screens/NotificationsScreen.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Implement Direct Messaging with one-to-one conversations: inbox list, conversation thread, sending messages, and basic message delivery persistence (non-real-time polling/refresh is acceptable).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/messages/InboxList.tsx",
+          "frontend/src/components/messages/ConversationThread.tsx",
+          "frontend/src/screens/ConversationScreen.tsx",
+          "frontend/src/hooks/useMessaging.ts",
+          "frontend/src/screens/MessagesScreen.tsx",
+          "frontend/src/router.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/messages/InboxList.tsx",
+          "frontend/src/components/messages/ConversationThread.tsx",
+          "frontend/src/screens/ConversationScreen.tsx",
+          "frontend/src/screens/MessagesScreen.tsx"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Implement pinning: allow a user to pin/unpin favorite posts to their profile and display pinned posts prominently on the profile.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/posts/PinButton.tsx",
+          "frontend/src/components/profile/PinnedPostsSection.tsx",
+          "frontend/src/hooks/usePinning.ts",
+          "frontend/src/screens/PostDetailScreen.tsx",
+          "frontend/src/screens/ProfileScreen.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/posts/PinButton.tsx",
+          "frontend/src/components/profile/PinnedPostsSection.tsx",
+          "frontend/src/screens/PostDetailScreen.tsx",
+          "frontend/src/screens/ProfileScreen.tsx"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Apply a coherent, clean minimal visual theme for Pinsta (colors, typography, spacing, components) that feels fast and visual-first; keep styling consistent across all screens.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/src/components/layout/AppShell.tsx",
+          "frontend/src/screens/HomeFeedScreen.tsx",
+          "frontend/src/screens/ReelsScreen.tsx",
+          "frontend/src/screens/ExploreScreen.tsx",
+          "frontend/src/screens/NotificationsScreen.tsx",
+          "frontend/src/screens/MessagesScreen.tsx",
+          "frontend/src/screens/ProfileScreen.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/src/components/layout/AppShell.tsx",
+          "frontend/src/screens/HomeFeedScreen.tsx",
+          "frontend/src/screens/ReelsScreen.tsx",
+          "frontend/src/screens/ExploreScreen.tsx",
+          "frontend/src/screens/NotificationsScreen.tsx",
+          "frontend/src/screens/MessagesScreen.tsx",
+          "frontend/src/screens/ProfileScreen.tsx"
+        ]
+      },
+      {
+        "id": "REQ-15",
+        "summary": "Add generated static brand assets (logo/app icon) to the frontend and use them in the app shell (e.g., header, login screen, and favicon/app icon usage where applicable).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/generated/pinsta-wordmark.dim_1200x300.png",
+          "frontend/public/assets/generated/pinsta-app-icon.dim_1024x1024.png",
+          "frontend/src/components/brand/PinstaLogo.tsx",
+          "frontend/src/components/layout/AppShell.tsx",
+          "frontend/src/components/auth/LoginCard.tsx",
+          "frontend/index.html"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/pinsta-wordmark.dim_1200x300.png",
+          "frontend/public/assets/generated/pinsta-app-icon.dim_1024x1024.png",
+          "frontend/src/components/brand/PinstaLogo.tsx",
+          "frontend/src/components/layout/AppShell.tsx",
+          "frontend/src/components/auth/LoginCard.tsx",
+          "frontend/index.html"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Create backend data models and canister methods to support: user profiles (including customization and privacy), posts (photo/video, caption), likes, comments, follows, pinned posts, notifications, direct messages, and trending/explore indexing.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Build core app navigation with a mobile-first layout and primary sections: Home Feed, Reels/Videos, Explore, Notifications, Messages, plus Profile screens accessible from navigation.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/router.tsx",
+          "frontend/src/components/layout/AppShell.tsx",
+          "frontend/src/screens/HomeFeedScreen.tsx",
+          "frontend/src/screens/ReelsScreen.tsx",
+          "frontend/src/screens/ExploreScreen.tsx",
+          "frontend/src/screens/NotificationsScreen.tsx",
+          "frontend/src/screens/MessagesScreen.tsx",
+          "frontend/src/screens/ProfileScreen.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/layout/AppShell.tsx",
+          "frontend/src/screens/HomeFeedScreen.tsx",
+          "frontend/src/screens/ReelsScreen.tsx",
+          "frontend/src/screens/ExploreScreen.tsx",
+          "frontend/src/screens/NotificationsScreen.tsx",
+          "frontend/src/screens/MessagesScreen.tsx",
+          "frontend/src/screens/ProfileScreen.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Implement profile creation and editing: display name, username/handle, bio, avatar, links (optional), and profile customization options; include privacy settings (e.g., public/private account) with UI to change them.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/profile/ProfileHeader.tsx",
+          "frontend/src/components/profile/ProfileEditForm.tsx",
+          "frontend/src/components/profile/PrivacyGate.tsx",
+          "frontend/src/hooks/useProfile.ts",
+          "frontend/src/screens/ProfileScreen.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/profile/ProfileHeader.tsx",
+          "frontend/src/components/profile/ProfileEditForm.tsx",
+          "frontend/src/screens/ProfileScreen.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Implement content creation and publishing: allow users to upload a photo or short video, add a caption, and publish a post; store media in a canister-friendly way and render it in feeds and post detail views.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/posts/CreatePostDialog.tsx",
+          "frontend/src/components/media/MediaRenderer.tsx",
+          "frontend/src/screens/PostDetailScreen.tsx",
+          "frontend/src/hooks/usePosts.ts",
+          "frontend/src/screens/HomeFeedScreen.tsx",
+          "frontend/src/screens/ProfileScreen.tsx",
+          "frontend/src/router.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/posts/CreatePostDialog.tsx",
+          "frontend/src/components/media/MediaRenderer.tsx",
+          "frontend/src/screens/PostDetailScreen.tsx",
+          "frontend/src/screens/HomeFeedScreen.tsx",
+          "frontend/src/screens/ProfileScreen.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Implement Home Feed with smooth scrolling performance, including incremental loading/pagination and efficient rendering for media-heavy lists.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/feed/FeedList.tsx",
+          "frontend/src/components/feed/FeedCard.tsx",
+          "frontend/src/hooks/useHomeFeed.ts",
+          "frontend/src/screens/HomeFeedScreen.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/feed/FeedList.tsx",
+          "frontend/src/components/feed/FeedCard.tsx",
+          "frontend/src/screens/HomeFeedScreen.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Implement engagement features on posts: like/unlike and comment creation and viewing; ensure counts update correctly and are persisted.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/posts/LikeButton.tsx",
+          "frontend/src/components/comments/CommentsPanel.tsx",
+          "frontend/src/hooks/useEngagement.ts",
+          "frontend/src/components/feed/FeedCard.tsx",
+          "frontend/src/screens/PostDetailScreen.tsx",
+          "frontend/src/screens/ReelsScreen.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/posts/LikeButton.tsx",
+          "frontend/src/components/comments/CommentsPanel.tsx",
+          "frontend/src/components/feed/FeedCard.tsx",
+          "frontend/src/screens/PostDetailScreen.tsx",
+          "frontend/src/screens/ReelsScreen.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Implement social graph features: follow/unfollow users, view followers/following lists, and gate private content access based on follow relationship when privacy is enabled.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/social/FollowButton.tsx",
+          "frontend/src/components/social/FollowersFollowingDialog.tsx",
+          "frontend/src/hooks/useSocialGraph.ts",
+          "frontend/src/screens/ProfileScreen.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/social/FollowButton.tsx",
+          "frontend/src/components/social/FollowersFollowingDialog.tsx",
+          "frontend/src/screens/ProfileScreen.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Implement Explore page with trending content discovery and search for users and posts; include basic ranking/filtering and results UI.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/explore/ExploreTrendingGrid.tsx",
+          "frontend/src/components/explore/ExploreSearch.tsx",
+          "frontend/src/hooks/useExplore.ts",
+          "frontend/src/screens/ExploreScreen.tsx",
+          "frontend/src/router.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/explore/ExploreTrendingGrid.tsx",
+          "frontend/src/components/explore/ExploreSearch.tsx",
+          "frontend/src/screens/ExploreScreen.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/blob-storage/Mixin.mo",
+    "backend/blob-storage/Storage.mo",
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/pinsta-app-icon.dim_1024x1024.png",
+    "frontend/public/assets/generated/pinsta-wordmark.dim_1200x300.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/auth/LoginCard.tsx",
+    "frontend/src/components/brand/PinstaLogo.tsx",
+    "frontend/src/components/comments/CommentsPanel.tsx",
+    "frontend/src/components/explore/ExploreSearch.tsx",
+    "frontend/src/components/explore/ExploreTrendingGrid.tsx",
+    "frontend/src/components/feed/FeedCard.tsx",
+    "frontend/src/components/feed/FeedList.tsx",
+    "frontend/src/components/layout/AppShell.tsx",
+    "frontend/src/components/media/MediaRenderer.tsx",
+    "frontend/src/components/messages/ConversationThread.tsx",
+    "frontend/src/components/messages/InboxList.tsx",
+    "frontend/src/components/notifications/NotificationsList.tsx",
+    "frontend/src/components/posts/CreatePostDialog.tsx",
+    "frontend/src/components/posts/LikeButton.tsx",
+    "frontend/src/components/posts/PinButton.tsx",
+    "frontend/src/components/profile/PinnedPostsSection.tsx",
+    "frontend/src/components/profile/ProfileEditForm.tsx",
+    "frontend/src/components/profile/ProfileHeader.tsx",
+    "frontend/src/components/profile/ProfileSetupDialog.tsx",
+    "frontend/src/components/reels/ReelsViewer.tsx",
+    "frontend/src/components/social/FollowButton.tsx",
+    "frontend/src/components/social/FollowersFollowingDialog.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/utils.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/screens/ConversationScreen.tsx",
+    "frontend/src/screens/ExploreScreen.tsx",
+    "frontend/src/screens/HomeFeedScreen.tsx",
+    "frontend/src/screens/MessagesScreen.tsx",
+    "frontend/src/screens/NotificationsScreen.tsx",
+    "frontend/src/screens/PostDetailScreen.tsx",
+    "frontend/src/screens/ProfileScreen.tsx",
+    "frontend/src/screens/ReelsScreen.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

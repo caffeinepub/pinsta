@@ -1,0 +1,106 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-07T18:01:02.839Z",
+  "summary": "The diff adds a substantial frontend structure (routes, app shell navigation, login screen with Internet Identity hook usage, feed cards, explore UI, comments, likes, pinning UI, messaging UI components, notifications list UI, profile header/edit UI) and a new single-actor Motoko backend with core data types and privacy gating helpers. However, several requirements cannot be confirmed from the truncated/omitted diff, and some appear unimplemented or only partially implemented based on visible code (notably feed pagination/virtualization, reels vertical viewer controls, notifications read/unread updates, DM polling/refresh behavior, and correct explore navigation to profiles).",
+  "missing_requirements": [
+    {
+      "id": "REQ-6",
+      "requirement": "Home Feed with incremental loading/pagination and efficient rendering for media-heavy lists (virtualization or equivalent).",
+      "reason": "Visible feed rendering is a simple map over all posts with no pagination/infinite loading hooks or virtualization logic shown.",
+      "evidence": [
+        "frontend/src/components/feed/FeedList.tsx"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "Explore search results navigate to the appropriate profile (not a placeholder).",
+      "reason": "ExploreSearch explicitly comments it cannot map profile to principal and navigates using username as a placeholder, which likely breaks correct profile navigation.",
+      "evidence": [
+        "frontend/src/components/explore/ExploreSearch.tsx"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "requirement": "Reels/Videos section: vertical, swipe/scroll-first viewer with basic playback controls (mute/unmute, play/pause) and ability to like/comment from Reels context.",
+      "reason": "The diff includes a route for /reels, but no Reels screen implementation is shown in the provided diff summary; the only visible video rendering uses the browser's default controls and does not show reels-specific vertical viewer or custom mute/play controls.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/media/MediaRenderer.tsx"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "Notifications unread/read state is displayed and can be updated (e.g., mark as read when viewed).",
+      "reason": "NotificationsList can display unread vs read styling, but no UI action or backend call is shown to mark notifications as read or update read state.",
+      "evidence": [
+        "frontend/src/components/notifications/NotificationsList.tsx"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Direct Messaging supports manual refresh or periodic polling (no WebSockets) to retrieve new messages.",
+      "reason": "ConversationThread renders messages and can send, but no polling interval, refresh control, or refetch trigger is shown in the visible code.",
+      "evidence": [
+        "frontend/src/components/messages/ConversationThread.tsx"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "requirement": "Add generated static brand assets (logo/app icon) under frontend/public/assets/generated and use them in the app shell and where applicable (favicon/app icon).",
+      "reason": "The UI references the wordmark path, but the actual static image files and any favicon/app icon configuration are not shown in the visible diff summary (and many files are omitted).",
+      "evidence": [
+        "frontend/src/components/brand/PinstaLogo.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.58,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/auth/LoginCard.tsx",
+    "frontend/src/components/brand/PinstaLogo.tsx",
+    "frontend/src/components/comments/CommentsPanel.tsx",
+    "frontend/src/components/explore/ExploreSearch.tsx",
+    "frontend/src/components/explore/ExploreTrendingGrid.tsx",
+    "frontend/src/components/feed/FeedCard.tsx",
+    "frontend/src/components/feed/FeedList.tsx",
+    "frontend/src/components/layout/AppShell.tsx",
+    "frontend/src/components/media/MediaRenderer.tsx",
+    "frontend/src/components/messages/ConversationThread.tsx",
+    "frontend/src/components/messages/InboxList.tsx",
+    "frontend/src/components/notifications/NotificationsList.tsx",
+    "frontend/src/components/posts/CreatePostDialog.tsx",
+    "frontend/src/components/posts/LikeButton.tsx",
+    "frontend/src/components/posts/PinButton.tsx",
+    "frontend/src/components/profile/PinnedPostsSection.tsx",
+    "frontend/src/components/profile/ProfileEditForm.tsx",
+    "frontend/src/components/profile/ProfileHeader.tsx",
+    "frontend/src/components/profile/ProfileSetupDialog.tsx",
+    "frontend/src/components/reels/ReelsViewer.tsx",
+    "frontend/src/components/social/FollowButton.tsx",
+    "frontend/src/components/social/FollowersFollowingDialog.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/utils.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/screens/ConversationScreen.tsx",
+    "frontend/src/screens/ExploreScreen.tsx",
+    "frontend/src/screens/HomeFeedScreen.tsx",
+    "frontend/src/screens/MessagesScreen.tsx",
+    "frontend/src/screens/NotificationsScreen.tsx",
+    "frontend/src/screens/PostDetailScreen.tsx",
+    "frontend/src/screens/ProfileScreen.tsx",
+    "frontend/src/screens/ReelsScreen.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

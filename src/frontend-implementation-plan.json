@@ -1,0 +1,541 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Pinsta frontend: mobile-first social app UI with II auth, feeds, reels, explore, notifications, DMs, profiles, and pinning",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Add Internet Identity authentication UX (login/logout) and propagate authenticated user state across the app UI.",
+      "acceptanceCriteria": [
+        "Users can sign in via Internet Identity and see an authenticated state in the UI",
+        "Users can sign out and return to an unauthenticated state",
+        "Backend associates all user-generated actions (posting, liking, commenting, following, messaging) with the authenticated principal"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the top-level app composition that reads auth state from the Internet Identity hook, shows an unauthenticated entry screen when logged out, and renders the authenticated app shell when logged in. Use the selected authorization component patterns (Internet Identity + actor) to drive UI state; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/LoginCard.tsx",
+          "operation": "create",
+          "description": "Create a login/logout UI component that calls the Internet Identity hook for sign-in/sign-out, and clears cached app data on logout via React Query. Use the selected authorization component guidance for clearing cached profile/data; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/AuthGate.tsx",
+          "operation": "create",
+          "description": "Create an auth guard wrapper that blocks access to app data/screens for guests, and routes users to the login entry screen when unauthenticated. Use the selected authorization component guidance for guest handling and unauthorized UX; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/profile/ProfileSetupDialog.tsx",
+          "operation": "create",
+          "description": "Create a first-login profile setup dialog that appears only when authenticated and getCallerUserProfile returns null, avoiding modal flash by following the selected authorization component's React Query gating pattern; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCurrentUser.ts",
+          "operation": "create",
+          "description": "Add a React Query hook that derives isAuthenticated, current principal, current role, and current profile using the actor hook, matching the selected authorization component best practices; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement mobile-first navigation and routes for Home, Reels/Videos, Explore, Notifications, Messages, and Profile.",
+      "acceptanceCriteria": [
+        "App has distinct screens/routes for Home, Reels/Videos, Explore, Notifications, and Messages",
+        "A Profile screen is reachable and displays the current user profile when authenticated",
+        "Navigation is usable on narrow/mobile widths and supports fast switching between sections"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "create",
+          "description": "Add a lightweight routing setup (tabs + in-app routes) that defines navigable views for Home, Reels/Videos, Explore, Notifications, Messages, and Profile, including deep links to post detail and conversation views."
+        },
+        {
+          "path": "frontend/src/components/layout/AppShell.tsx",
+          "operation": "create",
+          "description": "Create the authenticated app shell layout with a minimal header and a mobile-first bottom navigation bar for fast switching between sections. Compose existing UI components as-is (do not modify frontend/src/components/ui)."
+        },
+        {
+          "path": "frontend/src/screens/HomeFeedScreen.tsx",
+          "operation": "create",
+          "description": "Create the Home Feed screen container and wire it into the router and bottom navigation."
+        },
+        {
+          "path": "frontend/src/screens/ReelsScreen.tsx",
+          "operation": "create",
+          "description": "Create the Reels/Videos screen container and wire it into the router and bottom navigation."
+        },
+        {
+          "path": "frontend/src/screens/ExploreScreen.tsx",
+          "operation": "create",
+          "description": "Create the Explore screen container and wire it into the router and bottom navigation."
+        },
+        {
+          "path": "frontend/src/screens/NotificationsScreen.tsx",
+          "operation": "create",
+          "description": "Create the Notifications screen container and wire it into the router and bottom navigation."
+        },
+        {
+          "path": "frontend/src/screens/MessagesScreen.tsx",
+          "operation": "create",
+          "description": "Create the Messages (inbox) screen container and wire it into the router and bottom navigation."
+        },
+        {
+          "path": "frontend/src/screens/ProfileScreen.tsx",
+          "operation": "create",
+          "description": "Create the Profile screen container (current user profile by default) and wire it into the router and bottom navigation."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the router and authenticated app shell into the top-level app, ensuring Profile is reachable from navigation and defaults to current user when authenticated."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement profile create/edit UI including avatar, display name, username, bio, optional links/customization placeholders, and privacy toggle.",
+      "acceptanceCriteria": [
+        "Users can create/update their profile fields from the UI and changes persist",
+        "Profile screen renders avatar, display name, handle, bio, and pinned posts section",
+        "Privacy setting changes persist and affect what other users can view according to the chosen privacy mode"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/profile/ProfileHeader.tsx",
+          "operation": "create",
+          "description": "Create a reusable profile header showing avatar (ExternalBlob direct URL), display name, username/handle, bio, privacy badge, and edit/follow actions depending on context. Use the selected blob-storage component to render avatar via getDirectURL(); verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/profile/ProfileEditForm.tsx",
+          "operation": "create",
+          "description": "Create a profile edit form for display name, username, bio, avatar upload, and public/private toggle; submit updates through the backend actor. Use the selected blob-storage component for avatar upload via ExternalBlob.fromBytes/withUploadProgress; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/profile/PrivacyGate.tsx",
+          "operation": "create",
+          "description": "Add a UI gate component to display private-account restrictions (e.g., hide posts grid and show a private notice) when viewing another user who has a private profile and is not accessible per backend responses."
+        },
+        {
+          "path": "frontend/src/hooks/useProfile.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for fetching current user profile and other users' profiles, and for updating profile fields + privacy setting via the actor."
+        },
+        {
+          "path": "frontend/src/screens/ProfileScreen.tsx",
+          "operation": "modify",
+          "description": "Render profile header, pinned section, and posts grid; provide entry points to edit profile (for self) and to follow/unfollow (for others)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement post creation (photo/video + caption) and render media in feeds and post detail.",
+      "acceptanceCriteria": [
+        "User can create a new post with caption and either image or short video",
+        "Published posts appear in the author’s profile grid and in the Home feed for eligible viewers",
+        "Post detail view shows media, caption, author info, like count, and comments list"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/posts/CreatePostDialog.tsx",
+          "operation": "create",
+          "description": "Create a post composer dialog supporting selecting a photo or short video, entering caption, showing upload progress, and publishing via the actor. Use the selected blob-storage component for media upload with ExternalBlob.fromBytes/withUploadProgress; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/media/MediaRenderer.tsx",
+          "operation": "create",
+          "description": "Create a unified media renderer for photo/video posts that uses ExternalBlob.getDirectURL for efficient browser streaming/caching. Use the selected blob-storage component for direct URL rendering; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/screens/PostDetailScreen.tsx",
+          "operation": "create",
+          "description": "Create a post detail screen that loads a post by id and renders media, caption, author info, like state/count, and comments list, with actions for like/comment/pin."
+        },
+        {
+          "path": "frontend/src/hooks/usePosts.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for creating posts, fetching a single post, fetching user posts, and mapping ExternalBlob media to renderable URLs."
+        },
+        {
+          "path": "frontend/src/screens/HomeFeedScreen.tsx",
+          "operation": "modify",
+          "description": "Add an entry point to open the Create Post dialog and ensure newly created posts can appear in the feed via query invalidation/refetch."
+        },
+        {
+          "path": "frontend/src/screens/ProfileScreen.tsx",
+          "operation": "modify",
+          "description": "Ensure the author’s post grid renders created posts and navigates to post detail."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "modify",
+          "description": "Register navigation to the Post Detail screen from feed cards, explore results, and profile grid items."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build a smooth, incremental-loading Home Feed with efficient rendering for media-heavy lists.",
+      "acceptanceCriteria": [
+        "Home feed loads initial items quickly and supports loading more without full refresh",
+        "UI remains responsive while scrolling through a media-heavy feed (virtualization or equivalent technique is used)",
+        "Feed items show author, media, caption preview, like/comment actions, and timestamp"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/feed/FeedList.tsx",
+          "operation": "create",
+          "description": "Create a feed list component that supports incremental loading and efficient rendering (windowing/virtualization or an equivalent technique) for media-heavy content; compose existing UI components as-is."
+        },
+        {
+          "path": "frontend/src/components/feed/FeedCard.tsx",
+          "operation": "create",
+          "description": "Create a feed item card that shows author, media preview, caption preview, timestamp, and quick like/comment actions. Use the selected blob-storage component via MediaRenderer to display media with direct URLs; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useHomeFeed.ts",
+          "operation": "create",
+          "description": "Add a feed hook that fetches posts and supports pagination/incremental loading semantics on the client (initial load + load more), using React Query caching for responsiveness."
+        },
+        {
+          "path": "frontend/src/screens/HomeFeedScreen.tsx",
+          "operation": "modify",
+          "description": "Wire FeedList + FeedCard into the Home screen, ensure responsive scrolling and 'load more' behavior without full refresh."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add like/unlike and comments UI on posts with consistent counts and persistence across reloads.",
+      "acceptanceCriteria": [
+        "Users can like/unlike a post and the UI reflects current state",
+        "Users can add a comment and see it appear in the post’s comments list",
+        "Like and comment counts persist and are consistent across reloads"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/posts/LikeButton.tsx",
+          "operation": "create",
+          "description": "Create a like/unlike button that reflects current like state for the signed-in user and updates counts using optimistic UI + refetch on success."
+        },
+        {
+          "path": "frontend/src/components/comments/CommentsPanel.tsx",
+          "operation": "create",
+          "description": "Create a comments list + composer component for viewing and creating comments on a post, updating the UI after submission."
+        },
+        {
+          "path": "frontend/src/hooks/useEngagement.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for getting post likes, toggling like, fetching comments, and creating comments, with cache invalidation to keep counts consistent across views."
+        },
+        {
+          "path": "frontend/src/components/feed/FeedCard.tsx",
+          "operation": "modify",
+          "description": "Wire LikeButton and a comments entry point into feed cards, keeping UI counts consistent with query cache updates."
+        },
+        {
+          "path": "frontend/src/screens/PostDetailScreen.tsx",
+          "operation": "modify",
+          "description": "Wire LikeButton and CommentsPanel into the post detail view and ensure counts/lists update and persist across reloads."
+        },
+        {
+          "path": "frontend/src/screens/ReelsScreen.tsx",
+          "operation": "modify",
+          "description": "Expose like/comment actions from the Reels/Videos viewer context by reusing LikeButton and CommentsPanel."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement follow/unfollow UI and follower/following lists, and reflect private gating in the UI based on backend-enforced rules.",
+      "acceptanceCriteria": [
+        "Users can follow/unfollow other users from profile screens",
+        "Followers/following lists are viewable and paginated if needed",
+        "When an account is private, non-followers cannot view gated content per app rules"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/social/FollowButton.tsx",
+          "operation": "create",
+          "description": "Create a follow/unfollow button for profile screens, updating relationship state via the actor and refreshing dependent profile/feed queries."
+        },
+        {
+          "path": "frontend/src/components/social/FollowersFollowingDialog.tsx",
+          "operation": "create",
+          "description": "Create a dialog/sheet UI to show followers/following lists for a user, supporting incremental loading/pagination UI if lists are large."
+        },
+        {
+          "path": "frontend/src/hooks/useSocialGraph.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for follow/unfollow, fetching followers count, and fetching followers/following lists, with cache invalidation."
+        },
+        {
+          "path": "frontend/src/screens/ProfileScreen.tsx",
+          "operation": "modify",
+          "description": "Wire FollowButton and followers/following dialogs into profile screens; use PrivacyGate to show private account restrictions when content is not accessible."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Implement Explore page trending discovery plus search for users and posts with navigable results.",
+      "acceptanceCriteria": [
+        "Explore page shows a trending grid/list of posts",
+        "Search supports querying users and posts and displays results sections",
+        "Selecting a search result navigates to the appropriate profile or post detail"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/explore/ExploreTrendingGrid.tsx",
+          "operation": "create",
+          "description": "Create a trending posts grid/list for Explore that renders media thumbnails efficiently using MediaRenderer and direct URLs. Use the selected blob-storage component for media rendering; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/explore/ExploreSearch.tsx",
+          "operation": "create",
+          "description": "Create a search UI that queries users and posts (using available backend capabilities) and renders separated results sections with navigation actions."
+        },
+        {
+          "path": "frontend/src/hooks/useExplore.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for loading trending content and for search across users and posts, mapping results to UI models."
+        },
+        {
+          "path": "frontend/src/screens/ExploreScreen.tsx",
+          "operation": "modify",
+          "description": "Wire the trending grid and search UI into the Explore screen, and ensure results navigate to Profile and Post Detail routes."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "modify",
+          "description": "Ensure navigation targets exist for Explore selections: profile view for a user and post detail for a post."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Build a Reels/Videos vertical viewer for short-form video posts with playback controls and engagement actions.",
+      "acceptanceCriteria": [
+        "Reels/Videos screen renders a vertical viewer of video posts",
+        "Playback controls are available and work in the browser",
+        "User can like/comment from the Reels/Videos context and changes persist"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/reels/ReelsViewer.tsx",
+          "operation": "create",
+          "description": "Create a vertical, scroll-first viewer that renders video posts one-at-a-time (or in a small window) with play/pause and mute/unmute controls; reuse MediaRenderer for video URLs. Use the selected blob-storage component for video direct URLs; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useReels.ts",
+          "operation": "create",
+          "description": "Add a hook to load video posts for the Reels/Videos screen (filtering media type client-side) and provide next/previous navigation state."
+        },
+        {
+          "path": "frontend/src/screens/ReelsScreen.tsx",
+          "operation": "modify",
+          "description": "Wire ReelsViewer into the Reels/Videos screen and reuse LikeButton/CommentsPanel to persist engagement actions from the viewer context."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Render notifications list with unread/read state and update unread status when viewed.",
+      "acceptanceCriteria": [
+        "Notifications are generated for at least: like, comment, and follow actions",
+        "Notifications screen lists items in reverse chronological order",
+        "Unread/read state is displayed and can be updated (e.g., mark as read when viewed)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/notifications/NotificationsList.tsx",
+          "operation": "create",
+          "description": "Create a notifications list UI that displays items with type labels, timestamps, and unread/read styling, sorted newest-first."
+        },
+        {
+          "path": "frontend/src/hooks/useNotifications.ts",
+          "operation": "create",
+          "description": "Add React Query hooks to load notifications and to update read state when the screen is opened (or when items are interacted with), handling authorization errors gracefully per the selected authorization component guidance; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/screens/NotificationsScreen.tsx",
+          "operation": "modify",
+          "description": "Wire NotificationsList into the Notifications screen and trigger read-state updates when the screen is viewed."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Implement one-to-one direct messaging: inbox, conversation thread, sending, and persistence with polling/manual refresh (no WebSockets).",
+      "acceptanceCriteria": [
+        "Messages screen shows an inbox of conversations",
+        "Users can open a conversation thread and send messages",
+        "Messages persist and appear upon reload; UI supports manual refresh or periodic polling (no WebSockets required)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/messages/InboxList.tsx",
+          "operation": "create",
+          "description": "Create an inbox list UI showing conversations and navigation to a conversation thread view."
+        },
+        {
+          "path": "frontend/src/components/messages/ConversationThread.tsx",
+          "operation": "create",
+          "description": "Create a conversation thread UI that renders messages, supports sending a new message, and provides manual refresh."
+        },
+        {
+          "path": "frontend/src/screens/ConversationScreen.tsx",
+          "operation": "create",
+          "description": "Create a conversation screen wrapper that loads messages for a selected user and hosts ConversationThread."
+        },
+        {
+          "path": "frontend/src/hooks/useMessaging.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for loading conversations, loading messages for a conversation, sending messages, and polling/periodic refetch (or manual refresh) to satisfy non-real-time requirements."
+        },
+        {
+          "path": "frontend/src/screens/MessagesScreen.tsx",
+          "operation": "modify",
+          "description": "Wire InboxList into the Messages screen and ensure navigation into ConversationScreen works."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "modify",
+          "description": "Register the Conversation screen route and navigation from inbox entries."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Add pin/unpin interactions and show pinned posts prominently on profile screens.",
+      "acceptanceCriteria": [
+        "User can pin/unpin a post from post detail and/or post menu",
+        "Profile shows a dedicated pinned section with pinned posts in a stable order",
+        "Pinned state persists and is reflected across devices/sessions"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/posts/PinButton.tsx",
+          "operation": "create",
+          "description": "Create a pin/unpin control for posts that updates pinned state via the actor and refreshes profile pinned data."
+        },
+        {
+          "path": "frontend/src/components/profile/PinnedPostsSection.tsx",
+          "operation": "create",
+          "description": "Create a pinned posts section for the profile that displays pinned posts in a stable order and navigates to post detail. Use MediaRenderer for media thumbnails with direct URLs; use the selected blob-storage component for direct URL rendering; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/usePinning.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for fetching pinned posts for a user and pinning/unpinning a post, with cache invalidation so pinned state stays consistent across screens."
+        },
+        {
+          "path": "frontend/src/screens/PostDetailScreen.tsx",
+          "operation": "modify",
+          "description": "Add PinButton to the post detail view (and/or a post actions menu) so users can pin/unpin directly from post context."
+        },
+        {
+          "path": "frontend/src/screens/ProfileScreen.tsx",
+          "operation": "modify",
+          "description": "Wire PinnedPostsSection into the profile screen, prominently above/near the main posts grid."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Apply a clean minimal, neutral theme with a distinct non-blue/non-purple accent, consistent across all screens.",
+      "acceptanceCriteria": [
+        "A consistent theme is applied across navigation, lists, buttons, inputs, and dialogs",
+        "Theme avoids blue/purple as the primary brand colors and uses a modern neutral palette with a distinct accent color",
+        "All main screens (Home, Reels/Videos, Explore, Notifications, Messages, Profile) share consistent layout rhythm and component styling"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create the global styling entry (Tailwind base/components/utilities plus CSS variables) to define a neutral palette with a distinct accent color that is not blue/purple, and consistent typography/spacing tokens used across the app."
+        },
+        {
+          "path": "frontend/src/components/layout/AppShell.tsx",
+          "operation": "modify",
+          "description": "Apply consistent layout rhythm (spacing, container widths, header/bottom-nav styles) using the theme tokens, composing UI components as-is (do not modify frontend/src/components/ui)."
+        },
+        {
+          "path": "frontend/src/screens/HomeFeedScreen.tsx",
+          "operation": "modify",
+          "description": "Ensure the Home screen adheres to the shared theme/layout rhythm (spacing, typography, surfaces)."
+        },
+        {
+          "path": "frontend/src/screens/ReelsScreen.tsx",
+          "operation": "modify",
+          "description": "Ensure the Reels/Videos screen adheres to the shared theme/layout rhythm (controls styling, surfaces)."
+        },
+        {
+          "path": "frontend/src/screens/ExploreScreen.tsx",
+          "operation": "modify",
+          "description": "Ensure the Explore screen adheres to the shared theme/layout rhythm (search, grid/list styling)."
+        },
+        {
+          "path": "frontend/src/screens/NotificationsScreen.tsx",
+          "operation": "modify",
+          "description": "Ensure the Notifications screen adheres to the shared theme/layout rhythm (list styling, unread/read states)."
+        },
+        {
+          "path": "frontend/src/screens/MessagesScreen.tsx",
+          "operation": "modify",
+          "description": "Ensure the Messages screen adheres to the shared theme/layout rhythm (inbox list and conversation entry styles)."
+        },
+        {
+          "path": "frontend/src/screens/ProfileScreen.tsx",
+          "operation": "modify",
+          "description": "Ensure the Profile screen adheres to the shared theme/layout rhythm (header, pinned section, grid)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Add generated brand assets (logo and app icon) to the app shell and favicon/app icon configuration.",
+      "acceptanceCriteria": [
+        "Generated images are added under frontend/public/assets/generated and referenced by the UI",
+        "App displays the Pinsta logo in the authenticated app shell and/or unauthenticated entry screen",
+        "App icon asset is present and used where the template allows (e.g., favicon or app icon configuration)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/pinsta-wordmark.dim_1200x300.png",
+          "operation": "create",
+          "description": "Add the generated Pinsta wordmark asset exactly as required at frontend/public/assets/generated/pinsta-wordmark.dim_1200x300.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/pinsta-app-icon.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated Pinsta app icon asset exactly as required at frontend/public/assets/generated/pinsta-app-icon.dim_1024x1024.png."
+        },
+        {
+          "path": "frontend/src/components/brand/PinstaLogo.tsx",
+          "operation": "create",
+          "description": "Create a small brand component that renders the static wordmark from frontend/public/assets/generated/pinsta-wordmark.dim_1200x300.png in the app shell and login screen. Verify the component's usage instructions before implementing (static asset wiring)."
+        },
+        {
+          "path": "frontend/src/components/layout/AppShell.tsx",
+          "operation": "modify",
+          "description": "Display the Pinsta logo (via PinstaLogo) in the authenticated app shell header. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/LoginCard.tsx",
+          "operation": "modify",
+          "description": "Display the Pinsta logo (via PinstaLogo) on the unauthenticated entry screen. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Wire the app icon by referencing frontend/public/assets/generated/pinsta-app-icon.dim_1024x1024.png in the document head where the template supports favicon/app icon configuration."
+        }
+      ]
+    }
+  ]
+}

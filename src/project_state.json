@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build Pinsta, a modern Instagram-like social media mobile app with visual-first feed, short videos, social interactions, messaging, and creator-focused profile features.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimal wordmark logo reading \"Pinsta\" with a clean sans-serif style, black/white variant set (pinsta-wordmark.dim_1200x300.png)\n- Rounded-square app icon with a minimalist pin + camera motif, warm neutral palette accent (pinsta-app-icon.dim_1024x1024.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-authentication-using-internet-identity-including-sign-in-sign-out-and-displaying-the-signed-in-user-state-throughout-the-app",
+      "title": "Implement authentication using Internet Identity, including sign in, sign out, and displaying the signed-in user state throughout the app.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-core-app-navigation-with-a-mobile-first-layout-and-primary-sections-home-feed-reels-videos-explore-notifications-messages-plus-profile-screens-accessible-from-navigation",
+      "title": "Build core app navigation with a mobile-first layout and primary sections: Home Feed, Reels/Videos, Explore, Notifications, Messages, plus Profile screens accessible from navigation.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-profile-creation-and-editing-display-name-username-handle-bio-avatar-links-optional-and-profile-customization-options-include-privacy-settings-e-g-public-private-account-with-ui-to-change-them",
+      "title": "Implement profile creation and editing: display name, username/handle, bio, avatar, links (optional), and profile customization options; include privacy settings (e.g., public/private account) with UI to change them.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-content-creation-and-publishing-allow-users-to-upload-a-photo-or-short-video-add-a-caption-and-publish-a-post-store-media-in-a-canister-friendly-way-and-render-it-in-feeds-and-post-detail-views",
+      "title": "Implement content creation and publishing: allow users to upload a photo or short video, add a caption, and publish a post; store media in a canister-friendly way and render it in feeds and post detail views.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-home-feed-with-smooth-scrolling-performance-including-incremental-loading-pagination-and-efficient-rendering-for-media-heavy-lists",
+      "title": "Implement Home Feed with smooth scrolling performance, including incremental loading/pagination and efficient rendering for media-heavy lists.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-engagement-features-on-posts-like-unlike-and-comment-creation-and-viewing-ensure-counts-update-correctly-and-are-persisted",
+      "title": "Implement engagement features on posts: like/unlike and comment creation and viewing; ensure counts update correctly and are persisted.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-social-graph-features-follow-unfollow-users-view-followers-following-lists-and-gate-private-content-access-based-on-follow-relationship-when-privacy-is-enabled",
+      "title": "Implement social graph features: follow/unfollow users, view followers/following lists, and gate private content access based on follow relationship when privacy is enabled.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-explore-page-with-trending-content-discovery-and-search-for-users-and-posts-include-basic-ranking-filtering-and-results-ui",
+      "title": "Implement Explore page with trending content discovery and search for users and posts; include basic ranking/filtering and results UI.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-reels-videos-section-for-browsing-short-form-video-posts-in-a-vertical-swipe-scroll-first-viewer-with-basic-playback-controls-mute-unmute-play-pause",
+      "title": "Implement Reels/Videos section for browsing short-form video posts in a vertical, swipe/scroll-first viewer with basic playback controls (mute/unmute, play/pause).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-notifications-create-and-store-activity-notifications-for-likes-comments-follows-and-mentions-replies-if-supported-render-a-notifications-list-with-unread-read-state",
+      "title": "Implement Notifications: create and store activity notifications for likes, comments, follows, and mentions/replies (if supported); render a notifications list with unread/read state.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-direct-messaging-with-one-to-one-conversations-inbox-list-conversation-thread-sending-messages-and-basic-message-delivery-persistence-non-real-time-polling-refresh-is-acceptable",
+      "title": "Implement Direct Messaging with one-to-one conversations: inbox list, conversation thread, sending messages, and basic message delivery persistence (non-real-time polling/refresh is acceptable).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-pinning-allow-a-user-to-pin-unpin-favorite-posts-to-their-profile-and-display-pinned-posts-prominently-on-the-profile",
+      "title": "Implement pinning: allow a user to pin/unpin favorite posts to their profile and display pinned posts prominently on the profile.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-clean-minimal-visual-theme-for-pinsta-colors-typography-spacing-components-that-feels-fast-and-visual-first-keep-styling-consistent-across-all-screens",
+      "title": "Apply a coherent, clean minimal visual theme for Pinsta (colors, typography, spacing, components) that feels fast and visual-first; keep styling consistent across all screens.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-brand-assets-logo-app-icon-to-the-frontend-and-use-them-in-the-app-shell-e-g-header-login-screen-and-favicon-app-icon-usage-where-applicable",
+      "title": "Add generated static brand assets (logo/app icon) to the frontend and use them in the app shell (e.g., header, login screen, and favicon/app icon usage where applicable).",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "User authentication: sign up/login/logout and basic account management",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "User profiles: create/edit profile, profile customization, and privacy settings",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Content creation: upload photos and short videos, add captions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Home feed: scrollable feed of posts with smooth scrolling performance",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Engagement: like and comment on posts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Social graph: follow/unfollow users and view following/followers",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Explore: trending content discovery and explore page",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Reels/Videos section for short-form video browsing",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Notifications: activity notifications (likes, comments, follows, etc.)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Direct messaging between users",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Search functionality for users and content",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Pinning: allow users to pin favorite posts to their profile",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Core navigation and UI: minimal design with tabs for Home, Reels/Videos, Explore, Notifications, and Messages",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Create backend data models and canister methods to support: user profiles (including customization and privacy), posts (photo/video, caption), likes, comments, follows, pinned posts, notifications, direct messages, and trending/explore indexing.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Pinsta",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
